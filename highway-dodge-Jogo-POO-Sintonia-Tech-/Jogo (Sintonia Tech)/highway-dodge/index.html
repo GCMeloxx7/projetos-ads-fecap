@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Highway Dodge</title>
+
+    <!-- Arquivos CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/inicio.css">
+    <link rel="stylesheet" href="css/garagem.css">
+</head>
+
+<body>
+
+    <!-- MENU INICIAL -->
+    <section id="telaInicial">
+        <h1>HIGHWAY DODGE</h1>
+
+        <p>Desvie dos carros e sobreviva o máximo possível!</p>
+
+        <div class="instrucoes">
+            <h2>Como jogar</h2>
+
+            <p>Use WASD ou as setas para movimentar o carro.</p>
+            <p>Evite colisões e bata seu próprio recorde!</p>
+            <p>Desbloqueie novos carros conforme sua maior pontuação.</p>
+
+            <!-- Controles do teclado -->
+            <div class="painel-controles">
+
+                <div class="grupo-controles">
+                    <strong>Teclado</strong>
+
+                    <div class="tecla-cima">
+                        <kbd>W</kbd>
+                    </div>
+
+                    <div class="teclas-baixo">
+                        <kbd>A</kbd>
+                        <kbd>S</kbd>
+                        <kbd>D</kbd>
+                    </div>
+                </div>
+
+                <div class="grupo-controles">
+                    <strong>Setas</strong>
+
+                    <div class="tecla-cima">
+                        <kbd>↑</kbd>
+                    </div>
+
+                    <div class="teclas-baixo">
+                        <kbd>←</kbd>
+                        <kbd>↓</kbd>
+                        <kbd>→</kbd>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Botões do menu -->
+        <button id="jogar">JOGAR</button>
+        <button id="abrirGaragem">GARAGEM</button>
+    </section>
+
+    <!-- GARAGEM -->
+    <section id="telaGaragem" hidden>
+        <h1>GARAGEM</h1>
+
+        <p>
+            Maior recorde:
+            <span id="pontosTotais">0</span>
+        </p>
+
+        <!-- Os carros são adicionados pelo JavaScript -->
+        <div id="listaCarros"></div>
+
+        <button id="voltarGaragem">
+            Voltar ao menu
+        </button>
+    </section>
+
+    <!-- TELA DO JOGO -->
+    <main id="telaJogo" hidden>
+
+        <h1>Highway Dodge</h1>
+
+        <!-- Informações da partida -->
+        <div class="informacoes-jogo">
+            <p>
+                Pontuação:
+                <span id="pontuacao">0</span>
+            </p>
+
+            <p>
+                Recorde:
+                <span id="recorde">0</span>
+            </p>
+        </div>
+
+        <!-- Área onde o jogo é desenhado -->
+        <canvas id="jogo" width="400" height="600" aria-label="Pista do jogo Highway Dodge"></canvas>
+
+        <!-- Instruções durante a partida -->
+        <div class="instrucoes-jogo">
+            <p><strong>Movimento:</strong> WASD ou setas.</p>
+            <p><strong>Pausar:</strong> P ou Esc.</p>
+            <p><strong>Objetivo:</strong> supere seu recorde para desbloquear carros!</p>
+        </div>
+
+        <!-- Botões da partida -->
+        <button id="iniciar">Iniciar jogo</button>
+
+        <button id="reiniciar" hidden>
+            Reiniciar jogo
+        </button>
+
+        <button id="voltarMenu">
+            Voltar ao menu
+        </button>
+
+    </main>
+
+    <!-- JavaScript principal -->
+    <script type="module" src="js/script.js"></script>
+
+</body>
+
+</html>
