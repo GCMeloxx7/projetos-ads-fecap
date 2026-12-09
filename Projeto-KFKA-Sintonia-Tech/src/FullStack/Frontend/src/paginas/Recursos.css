@@ -1,0 +1,256 @@
+/* PÁGINA RECURSOS */
+
+.recursos {
+    min-height: 100vh;
+    color: var(--texto);
+
+    background: linear-gradient(110deg,
+            var(--fundo-inicio) 0%,
+            var(--fundo-meio) 55%,
+            var(--fundo-fim) 100%);
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.conteudo-recursos {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+
+    width: min(100%, 1450px);
+
+    margin: 0 auto;
+    padding: clamp(28px, 5vh, 64px) 5% clamp(32px, 6vh, 72px);
+
+    gap: clamp(24px, 4vw, 56px);
+}
+
+/* APRESENTAÇÃO */
+
+.recursos-apresentacao {
+    width: 100%;
+    min-width: 0;
+}
+
+.recursos-apresentacao h1 {
+    max-width: 650px;
+    margin: 0;
+
+    color: var(--texto);
+
+    font-size: clamp(36px, 3.5vw, 54px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.recursos-apresentacao h1 span {
+    color: var(--destaque-claro);
+}
+
+.recursos-descricao {
+    max-width: 620px;
+    margin: 16px 0 0;
+
+    color: var(--texto-secundario);
+
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.75;
+}
+
+/* FLUXO */
+
+.recursos-fluxo {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: 650px;
+
+    margin-top: 24px;
+    gap: 10px;
+}
+
+.recursos-fluxo>div {
+    flex: 1;
+    min-width: 0;
+    min-height: 85px;
+
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 6px;
+
+    background: var(--campo);
+
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+}
+
+.recursos-fluxo strong {
+    color: var(--texto);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.recursos-fluxo div span {
+    color: var(--texto-secundario);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.recursos-seta {
+    flex-shrink: 0;
+
+    color: var(--destaque-claro);
+
+    font-size: 19px;
+}
+
+/* FUNCIONALIDADES */
+
+.recursos-listagem {
+    width: 100%;
+    min-width: 0;
+}
+
+.recursos-listagem h2 {
+    margin: 0;
+
+    color: var(--texto);
+
+    font-size: clamp(28px, 2.5vw, 38px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.recursos-listagem h2 span {
+    color: var(--destaque-claro);
+}
+
+.recursos-listagem-descricao {
+    max-width: 680px;
+
+    margin: 12px 0 18px;
+
+    color: var(--texto-secundario);
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* CARDS */
+
+.recursos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.recurso-card {
+    min-width: 0;
+    min-height: 0;
+    overflow-wrap: anywhere;
+
+    padding: clamp(16px, 2vw, 22px);
+
+    background: var(--campo);
+
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+}
+
+.recurso-card-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 14px;
+}
+
+.recurso-icone {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--destaque-claro);
+}
+
+.recurso-card h3 {
+    margin: 0 0 10px;
+
+    color: var(--texto);
+
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.recurso-card p {
+    margin: 0;
+
+    color: var(--texto-secundario);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* NOTEBOOKS E TELAS MÉDIAS */
+
+@media (max-width: 1200px) {
+    .recursos-fluxo {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .recursos-fluxo > div {
+        flex: none;
+        min-height: 65px;
+    }
+
+    .recursos-seta {
+        display: none;
+    }
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+    .conteudo-recursos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .recursos-fluxo {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .conteudo-recursos {
+        padding-inline: clamp(16px, 5vw, 30px);
+    }
+
+    .recursos-apresentacao h1 {
+        font-size: clamp(30px, 7vw, 40px);
+        letter-spacing: -1px;
+    }
+
+    .recursos-fluxo,
+    .recursos-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -1,0 +1,261 @@
+.home {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+
+    color: var(--texto);
+
+    background: linear-gradient(110deg,
+            var(--fundo-inicio) 0%,
+            var(--fundo-meio) 55%,
+            var(--fundo-fim) 100%);
+
+    overflow-x: clip;
+}
+
+/* CONTEÚDO */
+
+.conteudo-home {
+    display: flex;
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100vh - 72px);
+}
+
+/* TEXTO */
+
+.texto-home {
+    position: relative;
+    z-index: 2;
+
+    width: 57%;
+    min-width: 0;
+
+    padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 4vw, 4rem) clamp(3rem, 7vw, 6rem) 10%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.texto-home h1 {
+    max-width: 760px;
+    overflow-wrap: break-word;
+
+    margin: 0;
+
+    color: var(--texto);
+
+    font-size: clamp(40px, 4vw, 60px);
+    font-weight: 600;
+
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.texto-home h1 span {
+    color: var(--destaque-claro);
+}
+
+.texto-home p {
+    max-width: 620px;
+
+    margin-top: 20px;
+
+    color: var(--texto-secundario);
+
+    font-size: 17px;
+    font-weight: 400;
+
+    line-height: 1.6;
+}
+
+/* BOTÕES */
+
+.botoes-home {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.botoes-home .botao-saiba-mais,
+.botoes-home .botao-plataforma {
+    width: 180px;
+    max-width: 100%;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.botao-saiba-mais {
+    color: #ffffff;
+
+    background: var(--destaque);
+
+    border: 1px solid var(--destaque);
+}
+
+.botao-saiba-mais:hover {
+    background: var(--destaque-hover);
+}
+
+.botao-plataforma {
+    color: var(--texto);
+
+    background: var(--campo);
+
+    border: 1px solid var(--borda);
+}
+
+.botao-plataforma:hover {
+    background: var(--campo-hover);
+
+    border-color: var(--destaque-claro);
+}
+
+/* IMAGEM */
+
+.area-imagem {
+    position: relative;
+
+    width: 43%;
+    min-width: 0;
+
+    min-height: calc(100vh - 72px);
+
+    overflow: hidden;
+
+    -webkit-mask-image: linear-gradient(to right,
+            transparent 0%,
+            black 30%,
+            black 100%);
+
+    mask-image: linear-gradient(to right,
+            transparent 0%,
+            black 30%,
+            black 100%);
+}
+
+.imagem-home {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .texto-home {
+        width: 60%;
+        padding-left: 6%;
+    }
+
+    .texto-home h1 {
+        font-size: clamp(38px, 5.2vw, 46px);
+    }
+
+    .area-imagem {
+        width: 40%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .conteudo-home {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .texto-home {
+        width: 100%;
+
+        padding: 42px 30px 32px;
+    }
+
+    .texto-home h1 {
+        font-size: clamp(34px, 6vw, 42px);
+
+        line-height: 1.12;
+        letter-spacing: -1px;
+    }
+
+    .texto-home p {
+        margin-top: 20px;
+        font-size: 15px;
+    }
+
+    .botoes-home {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .botoes-home .botao-saiba-mais,
+    .botoes-home .botao-plataforma {
+        flex: 1 1 160px;
+    }
+
+    .area-imagem {
+        width: 100%;
+        height: 420px;
+        min-height: 420px;
+
+        -webkit-mask-image: linear-gradient(to bottom,
+                transparent 0%,
+                black 20%,
+                black 100%);
+
+        mask-image: linear-gradient(to bottom,
+                transparent 0%,
+                black 20%,
+                black 100%);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .texto-home {
+        padding: 34px 20px 26px;
+    }
+
+    .texto-home h1 {
+        font-size: clamp(30px, 8vw, 36px);
+    }
+
+    .botoes-home {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    .botoes-home .botao-saiba-mais,
+    .botoes-home .botao-plataforma {
+        flex: none;
+        width: 100%;
+    }
+
+    .area-imagem {
+        height: 340px;
+        min-height: 340px;
+    }
+}

@@ -1,0 +1,1207 @@
+.professor {
+  min-height: 100vh;
+  display: flex;
+
+  color: var(--texto);
+
+  background: linear-gradient(110deg,
+      var(--fundo-inicio) 0%,
+      var(--fundo-meio) 55%,
+      var(--fundo-fim) 100%);
+
+  background-size: 100vw 100vh;
+  background-attachment: fixed;
+}
+
+
+/* SIDEBAR */
+
+.professor-sidebar {
+  position: sticky;
+  top: 0;
+
+  width: 250px;
+  height: 100vh;
+
+  flex-shrink: 0;
+
+  padding: 28px 18px;
+
+  background: var(--sidebar);
+
+  border-right: 1px solid var(--borda);
+}
+
+.professor-logo {
+  margin: 0 0 42px 18px;
+
+  color: var(--texto);
+
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.professor-logo span {
+  background: linear-gradient(135deg,
+      #ffffff,
+      #916fbe,
+      #732dc5,
+      #4800ef);
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* MENU */
+
+.professor-menu {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.professor-menu button {
+  width: 100%;
+
+  padding: 12px 14px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  color: var(--texto-secundario);
+
+  background: transparent;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-size: 12px;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.professor-menu button:hover {
+  color: var(--texto);
+
+  background: var(--campo-hover);
+
+  border-color: var(--borda);
+}
+
+.professor-menu .professor-menu-ativo {
+  color: #ffffff;
+
+  background: var(--destaque);
+}
+
+
+/* CONTEÚDO */
+
+.professor-conteudo {
+  flex: 1;
+
+  min-width: 0;
+
+  padding: 28px 42px 60px;
+}
+
+.professor-voltar {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 18px;
+
+  color: var(--texto-secundario);
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  transition: 0.2s;
+}
+
+.professor-voltar:hover {
+  color: var(--texto);
+
+  transform: translateX(-3px);
+}
+
+
+/* TOPO */
+
+.professor-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  margin-bottom: 28px;
+}
+
+.professor-topo h2 {
+  margin: 0;
+
+  color: var(--texto);
+
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.professor-topo p {
+  margin-top: 7px;
+
+  color: var(--texto-secundario);
+
+  font-size: 12px;
+}
+
+.professor-usuario {
+  padding: 9px 13px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  background: var(--campo);
+
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+}
+
+.professor-avatar {
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+
+  background: var(--destaque);
+
+  border-radius: 50%;
+}
+
+.professor-usuario>div:last-child {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.professor-usuario strong {
+  font-size: 11px;
+}
+
+.professor-usuario span {
+  color: var(--texto-secundario);
+
+  font-size: 9px;
+}
+
+
+/* RESUMO */
+
+.professor-resumo {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  margin-bottom: 22px;
+
+  background: var(--campo);
+
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+.professor-resumo>div {
+  padding: 15px 18px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  border-right: 1px solid var(--borda);
+}
+
+.professor-resumo>div:last-child {
+  border-right: none;
+}
+
+.professor-resumo span {
+  color: var(--texto-secundario);
+
+  font-size: 10px;
+}
+
+.professor-resumo strong {
+  color: var(--texto);
+
+  font-size: 20px;
+}
+
+
+/* MENSAGENS */
+
+.professor-sucesso,
+.professor-erro {
+  margin-bottom: 18px;
+  padding: 11px 14px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  border-radius: 8px;
+
+  font-size: 11px;
+}
+
+.professor-sucesso {
+  color: var(--sucesso);
+
+  background: rgba(84, 200, 120, 0.1);
+
+  border: 1px solid rgba(84, 200, 120, 0.25);
+}
+
+.professor-erro {
+  color: var(--erro);
+
+  background: rgba(229, 106, 106, 0.1);
+
+  border: 1px solid rgba(229, 106, 106, 0.25);
+}
+
+
+/* PAINEL */
+
+.professor-painel {
+  padding: clamp(16px, 2vw, 22px);
+
+  background: var(--painel);
+
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+.professor-painel-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 24px;
+}
+
+.professor-painel-topo h3 {
+  margin: 0;
+
+  color: var(--texto);
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.professor-painel-topo p {
+  margin-top: 5px;
+
+  color: var(--texto-secundario);
+
+  font-size: 11px;
+}
+
+.professor-painel-topo>svg {
+  color: var(--destaque-claro);
+}
+
+
+/* FORMULÁRIO */
+
+.professor-formulario {
+  display: flex;
+  flex-direction: column;
+
+  gap: 22px;
+}
+
+.professor-form-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 15px;
+}
+
+.professor-campo {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.professor-campo label {
+  color: var(--texto-secundario);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.professor-campo input,
+.professor-campo select,
+.professor-campo textarea {
+  width: 100%;
+
+  padding: 11px 12px;
+
+  color: var(--texto);
+
+  background: var(--campo);
+
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+
+  outline: none;
+
+  transition: 0.2s;
+}
+
+.professor-campo input:focus,
+.professor-campo select:focus,
+.professor-campo textarea:focus {
+  border-color: var(--destaque-claro);
+}
+
+.professor-campo input[readonly] {
+  color: var(--texto-secundario);
+
+  cursor: default;
+}
+
+.professor-campo select option {
+  color: #211627;
+}
+
+.professor-textos {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 15px;
+}
+
+.professor-textos textarea {
+  min-height: 115px;
+
+  resize: vertical;
+
+  line-height: 1.5;
+}
+
+
+/* TAGS */
+
+.professor-bloco {
+  padding: 17px;
+
+  background: var(--campo);
+
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+.professor-bloco-titulo {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 9px;
+
+  margin-bottom: 13px;
+}
+
+.professor-bloco-titulo>svg {
+  margin-top: 2px;
+
+  color: var(--destaque-claro);
+}
+
+.professor-bloco-titulo h4 {
+  color: var(--texto);
+
+  font-size: 12px;
+}
+
+.professor-bloco-titulo p {
+  margin-top: 3px;
+
+  color: var(--texto-secundario);
+
+  font-size: 9px;
+}
+
+.professor-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+.professor-tag {
+  padding: 7px 10px;
+
+  color: var(--texto-secundario);
+
+  background: var(--campo);
+
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+
+  font-size: 10px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.professor-tag:hover {
+  color: var(--texto);
+
+  border-color: var(--destaque-claro);
+}
+
+.professor-tag.professor-tag-ativa {
+  color: #ffffff;
+
+  background: var(--destaque);
+
+  border-color: var(--destaque-claro);
+}
+
+
+/* AÇÕES DO FORMULÁRIO */
+
+.professor-form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  padding-top: 5px;
+}
+
+.professor-form-acoes button,
+.professor-acoes button,
+.professor-modal-rodape button {
+  min-height: 36px;
+
+  padding: 8px 12px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  border-radius: 7px;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.professor-enviar {
+  color: #ffffff;
+
+  background: var(--destaque);
+
+  border: 1px solid var(--destaque-claro);
+}
+
+.professor-enviar:hover {
+  background: var(--destaque-hover);
+
+  transform: translateY(-1px);
+}
+
+.professor-rascunho-botao,
+.professor-cancelar,
+.professor-botao-secundario {
+  color: var(--texto);
+
+  background: var(--campo);
+
+  border: 1px solid var(--borda);
+}
+
+.professor-rascunho-botao:hover,
+.professor-cancelar:hover,
+.professor-botao-secundario:hover {
+  background: var(--campo-hover);
+
+  border-color: var(--destaque-claro);
+}
+
+.professor-editar {
+  color: #ffffff;
+
+  background: var(--destaque);
+
+  border: 1px solid var(--destaque-claro);
+}
+
+.professor-editar:hover {
+  background: var(--destaque-hover);
+}
+
+
+/* TABELA */
+
+.professor-tabela-scroll {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+.professor-tabela {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+.professor-tabela th {
+  padding: 12px;
+
+  color: var(--texto-secundario);
+
+  font-size: 10px;
+  font-weight: 500;
+
+  text-align: left;
+
+  border-bottom: 1px solid var(--borda);
+}
+
+.professor-tabela td {
+  padding: 15px 12px;
+
+  color: var(--texto);
+
+  font-size: 11px;
+
+  border-bottom: 1px solid var(--borda);
+}
+
+.professor-tabela tbody tr:hover {
+  background: var(--campo);
+}
+
+.professor-tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.professor-tabela td strong {
+  font-weight: 500;
+}
+
+.professor-acoes {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+
+/* STATUS */
+
+.professor-status {
+  display: inline-block;
+
+  padding: 5px 9px;
+
+  color: var(--texto-secundario);
+
+  background: var(--campo);
+
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+
+  font-size: 9px;
+
+  white-space: nowrap;
+}
+
+.professor-status.professor-publicado {
+  color: var(--sucesso);
+
+  background: rgba(84, 200, 120, 0.1);
+}
+
+.professor-status.professor-devolvido {
+  color: var(--erro);
+
+  background: rgba(229, 106, 106, 0.1);
+}
+
+.professor-status.professor-revisao {
+  color: var(--atencao);
+
+  background: rgba(227, 179, 65, 0.1);
+}
+
+.professor-status.professor-enviado {
+  color: var(--destaque-claro);
+
+  background: rgba(166, 89, 255, 0.1);
+}
+
+.professor-status.professor-rascunho {
+  color: var(--texto-secundario);
+
+  background: var(--campo);
+}
+
+
+/* MODAL */
+
+.professor-modal-fundo {
+  position: fixed;
+  inset: 0;
+
+  z-index: 1000;
+
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(5, 0, 10, 0.76);
+
+  overflow-y: auto;
+}
+
+.professor-modal {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+
+  padding: 25px;
+
+  color: var(--texto);
+
+  background: var(--painel);
+
+  border: 1px solid var(--borda);
+  border-radius: 15px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+
+  overflow-y: auto;
+}
+
+.professor-modal-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 18px;
+}
+
+.professor-modal-topo h3 {
+  margin-top: 4px;
+
+  color: var(--texto);
+
+  font-size: 20px;
+}
+
+.professor-modal-topo p {
+  margin-top: 5px;
+
+  color: var(--texto-secundario);
+
+  font-size: 10px;
+}
+
+.professor-modal-fechar {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--texto);
+
+  background: var(--campo);
+
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+
+.professor-modal-resumo {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 8px;
+
+  margin-bottom: 10px;
+}
+
+.professor-modal-resumo>div {
+  padding: 11px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  background: var(--campo);
+
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+.professor-modal-resumo span {
+  color: var(--texto-secundario);
+
+  font-size: 9px;
+}
+
+.professor-modal-resumo strong {
+  color: var(--destaque-claro);
+
+  font-size: 11px;
+}
+
+
+/* MOTIVO DA DEVOLUÇÃO */
+
+.professor-motivo {
+  margin-top: 13px;
+  padding: 12px;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 9px;
+
+  color: var(--erro);
+
+  background: rgba(229, 106, 106, 0.1);
+
+  border: 1px solid rgba(229, 106, 106, 0.25);
+  border-radius: 8px;
+}
+
+.professor-motivo svg {
+  flex-shrink: 0;
+}
+
+.professor-motivo strong {
+  font-size: 10px;
+}
+
+.professor-motivo p {
+  margin-top: 4px;
+
+  color: var(--texto-secundario);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+
+/* DETALHES */
+
+.professor-detalhe {
+  padding: 13px 2px;
+
+  border-bottom: 1px solid var(--borda);
+}
+
+.professor-detalhe h4 {
+  margin-bottom: 6px;
+
+  color: var(--texto);
+
+  font-size: 11px;
+}
+
+.professor-detalhe p {
+  color: var(--texto-secundario);
+
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.professor-tags-modal {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+}
+
+.professor-tags-modal span {
+  padding: 5px 9px;
+
+  color: var(--destaque-claro);
+
+  background: var(--campo);
+
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+
+  font-size: 9px;
+}
+
+.professor-modal-rodape {
+  margin-top: 18px;
+
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+/* TABLET */
+
+@media (max-width: 950px) {
+
+  .professor-sidebar {
+    width: 210px;
+  }
+
+  .professor-conteudo {
+    padding: 25px;
+  }
+
+  .professor-textos {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* CELULAR */
+
+@media (max-width: 650px) {
+
+  .professor {
+    flex-direction: column;
+  }
+
+  .professor-sidebar {
+    position: static;
+
+    width: 100%;
+    height: auto;
+
+    padding: 18px;
+  }
+
+  .professor-logo {
+    margin: 0 0 15px;
+
+    font-size: 25px;
+  }
+
+  .professor-menu {
+    flex-direction: row;
+
+    overflow-x: auto;
+  }
+
+  .professor-menu button {
+    width: auto;
+
+    flex-shrink: 0;
+
+    padding: 9px 11px;
+
+    font-size: 10px;
+  }
+
+  .professor-conteudo {
+    padding: 20px 15px 30px;
+  }
+
+  .professor-topo {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .professor-topo h2 {
+    font-size: 22px;
+  }
+
+  .professor-usuario {
+    width: 100%;
+  }
+
+  .professor-resumo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .professor-resumo>div {
+    padding: 12px;
+
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .professor-form-grid,
+  .professor-textos {
+    grid-template-columns: 1fr;
+  }
+
+  .professor-painel {
+    padding: 17px 14px;
+  }
+
+  .professor-form-acoes {
+    flex-direction: column;
+  }
+
+  .professor-form-acoes button {
+    width: 100%;
+  }
+
+  .professor-tabela {
+    min-width: 720px;
+  }
+
+  .professor-modal-fundo {
+    padding: 12px;
+
+    align-items: flex-start;
+  }
+
+  .professor-modal {
+    max-height: none;
+
+    margin-top: 10px;
+
+    padding: 18px;
+  }
+
+  .professor-modal-resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .professor-modal-rodape {
+    flex-direction: column;
+  }
+
+  .professor-modal-rodape button {
+    width: 100%;
+  }
+}
+
+/* Menu responsivo */
+.professor-sidebar-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.professor-menu-mobile-botao {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--texto);
+  background: var(--campo);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .professor-sidebar {
+    padding: 16px 18px;
+  }
+
+  .professor-sidebar-topo {
+    width: 100%;
+  }
+
+  .professor-logo {
+    margin: 0;
+  }
+
+  .professor-menu-mobile-botao {
+    display: inline-flex;
+  }
+
+  .professor-menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .professor-menu.professor-menu-aberto {
+    display: flex;
+  }
+
+  .professor-menu button {
+    width: 100%;
+    flex-shrink: 1;
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+}
+
+/* TAGS DE ACOMPANHAMENTO */
+
+.professor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.professor-tags button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+
+  background: #29153c;
+  color: #e9d9f7;
+
+  border: 1px solid #75439c;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.professor-tags button:hover {
+  background: #472365;
+  border-color: #a45ce2;
+}
+
+.professor-tags button.professor-tag-selecionada {
+  background: #7928ca;
+  border-color: #b875ff;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(184, 117, 255, 0.15);
+}
+
+.professor-tags button:focus-visible {
+  outline: 2px solid #d8aaff;
+  outline-offset: 3px;
+}
+
+
+/* Ajuste do perfil do professor */
+
+.professor-usuario {
+  min-width: 0;
+  max-width: 240px;
+}
+
+.professor-avatar {
+  flex-shrink: 0;
+}
+
+.professor-usuario > div:last-child {
+  min-width: 0;
+}
+
+.professor-usuario strong {
+  color: var(--texto);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Busca de alunos por turma */
+.professor-busca-atual {
+  color: var(--texto-secundario);
+  font-size: 12px;
+}
+
+.professor-busca-resultados {
+  min-width: 0;
+  color: var(--texto);
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+.professor-busca-resultados ul {
+  max-height: 14rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.professor-busca-resultados li {
+  display: grid;
+  gap: 4px;
+  min-height: 44px;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.professor-busca-resultados li + li {
+  border-top: 1px solid var(--borda);
+}
+
+.professor-busca-resultados li:hover,
+.professor-busca-resultados li[data-ativo="true"] {
+  background: var(--painel-secundario);
+}
+
+.professor-busca-resultados small,
+.professor-busca-resultados p {
+  color: var(--texto-secundario);
+  font-size: 12px;
+}
+
+.professor-busca-resultados p {
+  padding: 12px;
+}

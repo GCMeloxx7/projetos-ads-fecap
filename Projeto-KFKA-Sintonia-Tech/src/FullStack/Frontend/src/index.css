@@ -1,0 +1,515 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap');
+
+/* Tema escuro */
+
+:root {
+    --fundo-inicio: #170025;
+    --fundo-meio: #24003d;
+    --fundo-fim: #350078;
+
+    --sidebar: rgba(15, 0, 25, 0.62);
+
+    --painel: rgba(20, 9, 30, 0.92);
+    --painel-secundario: rgba(86, 38, 128, 0.42);
+
+    --campo: rgba(255, 255, 255, 0.07);
+    --campo-hover: rgba(255, 255, 255, 0.10);
+
+    --borda: rgba(255, 255, 255, 0.14);
+
+    --texto: #ffffff;
+    --texto-secundario: #c4b4cf;
+
+    --destaque: #732dc5;
+    --destaque-hover: #8439da;
+    --destaque-claro: #a659ff;
+
+    --sucesso: #54c878;
+    --atencao: #e3b341;
+    --erro: #e56a6a;
+}
+
+/* Tema claro */
+
+.tema-claro {
+    --fundo-inicio: #f4f1f6;
+    --fundo-meio: #eee8f2;
+    --fundo-fim: #e4daeb;
+
+    --sidebar: rgba(255, 255, 255, 0.72);
+
+    --painel: #ffffff;
+    --painel-secundario: #f1e9f7;
+
+    --campo: #ffffff;
+    --campo-hover: #f7f3f9;
+
+    --borda: #d7ccde;
+
+    --texto: #211627;
+    --texto-secundario: #65596c;
+
+    --destaque: #6825b4;
+    --destaque-hover: #571b9e;
+    --destaque-claro: #732dc5;
+
+    --sucesso: #26733c;
+    --atencao: #806000;
+    --erro: #a12d2d;
+}
+
+/* Configurações gerais */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+html {
+    font-family: 'Alexandria', sans-serif;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+
+    font-family: 'Alexandria', sans-serif;
+
+    background: var(--fundo-inicio);
+    color: var(--texto);
+
+    overflow-x: hidden;
+}
+
+/* Fontes dos campos e botões */
+
+button,
+a,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea {
+    font-size: inherit;
+}
+
+/* Foco pelo teclado */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--destaque-claro);
+    outline-offset: 3px;
+}
+
+/* Seleção de texto */
+
+::selection {
+    background: var(--destaque);
+    color: #ffffff;
+}
+
+/* Fonte grande */
+
+html.acessibilidade-fonte-grande {
+    font-size: 112.5%;
+}
+
+/* Escala de cinza */
+
+html.acessibilidade-escala-cinza {
+    filter: grayscale(100%);
+}
+
+/* Alto contraste */
+
+html.acessibilidade-alto-contraste {
+    --fundo-inicio: #000000;
+    --fundo-meio: #000000;
+    --fundo-fim: #000000;
+
+    --sidebar: #000000;
+    --painel: #000000;
+    --painel-secundario: #000000;
+
+    --campo: #111111;
+    --campo-hover: #222222;
+
+    --borda: #ffffff;
+
+    --texto: #ffffff;
+    --texto-secundario: #ffffff;
+
+    --destaque: #ffff00;
+    --destaque-hover: #ffff00;
+    --destaque-claro: #ffff00;
+
+    --sucesso: #00ff00;
+    --atencao: #ffff00;
+    --erro: #ff5555;
+}
+
+html.acessibilidade-alto-contraste button,
+html.acessibilidade-alto-contraste a {
+    border-color: #ffffff;
+}
+
+html.acessibilidade-alto-contraste a:focus-visible,
+html.acessibilidade-alto-contraste button:focus-visible,
+html.acessibilidade-alto-contraste input:focus-visible,
+html.acessibilidade-alto-contraste select:focus-visible,
+html.acessibilidade-alto-contraste textarea:focus-visible {
+    outline-color: #ffff00;
+}
+
+/* Sublinhado nos links */
+
+html.acessibilidade-sublinhar-links a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+/* Reduzir animações */
+
+html.acessibilidade-reduzir-movimento *,
+html.acessibilidade-reduzir-movimento *::before,
+html.acessibilidade-reduzir-movimento *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:not(.acessibilidade-forcar-movimento) {
+        scroll-behavior: auto;
+    }
+}
+
+/* Layout das páginas públicas */
+
+body:has(:is(.home, .sobre-plataforma, .sobre-nos, .contato, .pagina-login, .recursos)) {
+    min-width: 0;
+}
+
+:where(.conteudo-plataforma,
+    .conteudo-sobre,
+    .conteudo-recursos,
+    .conteudo-contato) {
+    width: 100%;
+    max-width: 1450px;
+    min-height: calc(100vh - 72px);
+
+    margin: 0 auto;
+
+    padding:
+        clamp(90px, 10vh, 150px) clamp(20px, 5vw, 100px) 60px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr) minmax(0, 1.1fr);
+
+    align-items: start;
+    gap: clamp(24px, 4vw, 64px);
+}
+
+/* Colunas */
+
+:where(.lado-esquerdo-plataforma,
+    .lado-direito-plataforma,
+    .lado-esquerdo-sobre,
+    .lado-direito-sobre,
+    .recursos-apresentacao,
+    .recursos-listagem,
+    .contato-apresentacao,
+    .contato-canais) {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Títulos principais */
+
+:where(.lado-esquerdo-plataforma h1,
+    .lado-esquerdo-sobre h1,
+    .recursos-apresentacao h1,
+    .contato-apresentacao h1) {
+    max-width: 600px;
+    margin: 0;
+
+    color: var(--texto);
+
+    font-size: clamp(30px, 3.2vw, 48px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+
+    overflow-wrap: break-word;
+}
+
+/* Títulos secundários */
+
+:where(.lado-direito-plataforma h2,
+    .lado-direito-sobre h2,
+    .recursos-listagem h2,
+    .contato-canais h2) {
+    margin: 0;
+
+    color: var(--texto);
+
+    font-size: clamp(24px, 2.3vw, 32px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+/* Descrições da esquerda */
+
+:where(.plataforma-descricao,
+    .sobre-descricao,
+    .recursos-descricao,
+    .contato-descricao) {
+    max-width: 560px;
+    margin-top: 24px;
+
+    color: var(--texto-secundario);
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* Descrições da direita */
+
+:where(.descricao-plataforma,
+    .descricao-metodo,
+    .recursos-listagem-descricao,
+    .contato-canais-descricao) {
+    max-width: 620px;
+
+    margin-top: 16px;
+    margin-bottom: 24px;
+
+    color: var(--texto-secundario);
+
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+/* Títulos dos cards */
+
+:where(.card-plataforma h3,
+    .card-metodo h3,
+    .recurso-card h3) {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Textos dos cards */
+
+:where(.card-plataforma p,
+    .card-metodo p,
+    .recurso-card p,
+    .contato-item p,
+    .contato-destaque p) {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Cards de recursos */
+
+.recurso-card {
+    min-width: 0;
+    min-height: 160px;
+    padding: 18px;
+}
+
+.recurso-card-topo {
+    margin-bottom: 12px;
+}
+
+.recursos-fluxo strong {
+    font-size: 12px;
+}
+
+.recursos-fluxo div span {
+    font-size: 11px;
+}
+
+/* Cards de contato */
+
+.contato-item {
+    min-width: 0;
+    min-height: 120px;
+    padding: 17px;
+}
+
+.contato-item span {
+    font-size: 11px;
+}
+
+.contato-item strong {
+    font-size: 13px;
+}
+
+.contato-empresa strong {
+    font-size: 13px;
+}
+
+.contato-empresa span {
+    font-size: 11px;
+}
+
+/* Cards de plataforma e sobre nós */
+
+.card-plataforma {
+    min-width: 0;
+    min-height: 190px;
+    padding: 20px;
+}
+
+/* Notebooks e tablets */
+
+@media (max-width: 1100px) {
+
+    :where(.conteudo-plataforma,
+        .conteudo-sobre,
+        .conteudo-recursos,
+        .conteudo-contato) {
+        padding: 90px 5% 50px;
+        gap: 32px;
+    }
+
+    :where(.lado-esquerdo-plataforma h1,
+        .lado-esquerdo-sobre h1,
+        .recursos-apresentacao h1,
+        .contato-apresentacao h1) {
+        font-size: clamp(30px, 3.8vw, 42px);
+    }
+
+    .cards-plataforma,
+    .cards-metodo {
+        grid-template-columns: 1fr;
+    }
+
+    .card-plataforma {
+        min-height: auto;
+    }
+}
+
+/* Notebooks com tela mais baixa */
+
+@media (min-width: 769px) and (max-height: 800px) {
+
+    :where(.conteudo-plataforma,
+        .conteudo-sobre,
+        .conteudo-recursos,
+        .conteudo-contato) {
+        padding-top: 85px;
+        padding-bottom: 40px;
+    }
+}
+
+/* Tablets e celulares */
+
+@media (max-width: 768px) {
+
+    :where(.conteudo-plataforma,
+        .conteudo-sobre,
+        .conteudo-recursos,
+        .conteudo-contato) {
+        display: flex;
+        flex-direction: column;
+
+        min-height: auto;
+
+        padding: 50px 30px 60px;
+        gap: 40px;
+    }
+
+    :where(.lado-esquerdo-plataforma h1,
+        .lado-esquerdo-sobre h1,
+        .recursos-apresentacao h1,
+        .contato-apresentacao h1) {
+        font-size: clamp(30px, 5.2vw, 40px);
+        letter-spacing: -1px;
+    }
+
+    :where(.lado-direito-plataforma h2,
+        .lado-direito-sobre h2,
+        .recursos-listagem h2,
+        .contato-canais h2) {
+        font-size: clamp(24px, 4vw, 30px);
+    }
+
+    .contato-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-plataforma {
+        min-height: auto;
+    }
+}
+
+/* Celulares pequenos */
+
+@media (max-width: 520px) {
+
+    :where(.conteudo-plataforma,
+        .conteudo-sobre,
+        .conteudo-recursos,
+        .conteudo-contato) {
+        padding: 42px 16px 50px;
+        gap: 36px;
+    }
+
+    :where(.lado-esquerdo-plataforma h1,
+        .lado-esquerdo-sobre h1,
+        .recursos-apresentacao h1,
+        .contato-apresentacao h1) {
+        font-size: clamp(28px, 8vw, 36px);
+        letter-spacing: -1px;
+    }
+
+    :where(.lado-direito-plataforma h2,
+        .lado-direito-sobre h2,
+        .recursos-listagem h2,
+        .contato-canais h2) {
+        font-size: clamp(24px, 6vw, 27px);
+    }
+
+    .contato-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .recurso-card,
+    .contato-item,
+    .card-plataforma {
+        min-height: auto;
+    }
+}

@@ -1,0 +1,396 @@
+/* PÁGINA CONTATO */
+
+.contato {
+    min-height: 100vh;
+    color: var(--texto);
+
+    background: linear-gradient(110deg,
+            var(--fundo-inicio) 0%,
+            var(--fundo-meio) 55%,
+            var(--fundo-fim) 100%);
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.conteudo-contato {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+
+    width: min(100%, 1600px);
+
+    margin: 0 auto;
+    padding: clamp(44px, 7vh, 76px) 5% clamp(42px, 6vh, 70px);
+
+    gap: clamp(28px, 4vw, 64px);
+}
+
+/* LADO ESQUERDO */
+
+.contato-apresentacao {
+    width: 100%;
+    min-width: 0;
+}
+
+.contato-apresentacao h1 {
+    max-width: 650px;
+    margin: 0;
+
+    color: var(--texto);
+
+    font-size: clamp(36px, 3.5vw, 54px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.contato-apresentacao h1 span {
+    color: var(--destaque-claro);
+}
+
+.contato-descricao {
+    max-width: 620px;
+    margin: 18px 0 0;
+
+    color: var(--texto-secundario);
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* DESTAQUE DE SUPORTE */
+
+.contato-destaque {
+    max-width: 620px;
+    margin-top: 20px;
+    padding: 20px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    background: var(--campo);
+
+    border: 1px solid var(--borda);
+    border-radius: 11px;
+}
+
+.contato-destaque>svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+
+    color: var(--destaque-claro);
+}
+
+.contato-destaque div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.contato-destaque strong {
+    color: var(--texto);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.contato-destaque p {
+    margin: 0;
+
+    color: var(--texto-secundario);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* LADO DIREITO */
+
+.contato-canais {
+    width: 100%;
+    min-width: 0;
+}
+
+.contato-canais h2 {
+    margin: 0;
+
+    color: var(--texto);
+
+    font-size: clamp(28px, 2.5vw, 38px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.contato-canais h2 span {
+    color: var(--destaque-claro);
+}
+
+.contato-canais-descricao {
+    margin: 12px 0 20px;
+
+    color: var(--texto-secundario);
+
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+/* CARDS DE CONTATO */
+
+.contato-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.contato-item {
+    min-width: 0;
+    min-height: 125px;
+    padding: 18px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    background: var(--painel-secundario);
+
+    border: 1px solid var(--borda);
+    border-radius: 11px;
+}
+
+.contato-icone {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--destaque-claro);
+
+    background: var(--campo);
+
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+}
+
+.contato-item>div:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 5px;
+}
+
+.contato-item span {
+    color: var(--destaque-claro);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.contato-item strong {
+    color: var(--texto);
+
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.contato-item p {
+    margin: 2px 0 0;
+
+    color: var(--texto-secundario);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* INFORMAÇÕES DA EMPRESA */
+
+.contato-empresa {
+    margin-top: 14px;
+    padding: 17px 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    background: var(--campo);
+
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.contato-empresa>svg {
+    flex-shrink: 0;
+    color: var(--destaque-claro);
+}
+
+.contato-empresa p {
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 5px;
+}
+
+.contato-empresa strong {
+    color: var(--texto);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.contato-empresa span {
+    color: var(--texto-secundario);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* NOTEBOOKS E TELAS MÉDIAS */
+
+@media (max-width: 1200px) {
+    .conteudo-contato {
+        padding: clamp(34px, 6vh, 58px) 5%;
+        gap: 40px;
+    }
+
+    .contato-apresentacao h1 {
+        font-size: clamp(38px, 4vw, 50px);
+    }
+
+    .contato-item {
+        padding: 15px;
+        min-height: 115px;
+    }
+
+    .contato-icone {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* AJUSTE PARA TELAS DESKTOP MAIS BAIXAS */
+
+@media (min-width: 901px) and (max-height: 800px) {
+    .conteudo-contato {
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+    .contato-apresentacao h1 {
+        font-size: clamp(38px, 3.2vw, 52px);
+    }
+
+    .contato-descricao {
+        margin-top: 20px;
+        font-size: 15px;
+    }
+
+    .contato-destaque {
+        margin-top: 22px;
+        padding: 16px;
+    }
+
+    .contato-canais h2 {
+        font-size: 30px;
+    }
+
+    .contato-canais-descricao {
+        margin: 12px 0 18px;
+        font-size: 14px;
+    }
+
+    .contato-lista {
+        gap: 12px;
+    }
+
+    .contato-item {
+        min-height: 105px;
+        padding: 14px;
+    }
+
+    .contato-empresa {
+        padding: 13px 16px;
+    }
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+    .conteudo-contato {
+        grid-template-columns: 1fr;
+        min-height: auto;
+
+        padding: clamp(34px, 6vh, 58px) 5%;
+        gap: 34px;
+    }
+
+    .contato-apresentacao h1 {
+        max-width: 650px;
+        font-size: clamp(34px, 5.5vw, 46px);
+    }
+
+    .contato-descricao,
+    .contato-destaque {
+        max-width: 650px;
+    }
+
+    .contato-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .conteudo-contato {
+        padding: clamp(34px, 6vh, 58px) 5%;
+        gap: 34px;
+    }
+
+    .contato-apresentacao h1 {
+        font-size: clamp(34px, 9vw, 44px);
+        letter-spacing: -1px;
+    }
+
+    .contato-descricao {
+        font-size: 15px;
+    }
+
+    .contato-destaque {
+        padding: 17px;
+    }
+
+    .contato-canais h2 {
+        font-size: 29px;
+    }
+
+    .contato-canais-descricao {
+        font-size: 14px;
+    }
+
+    .contato-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .contato-item {
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .contato-item strong {
+        font-size: 14px;
+    }
+
+    .contato-item p {
+        font-size: 12px;
+    }
+
+    .contato-empresa {
+        padding: 16px;
+    }
+}
